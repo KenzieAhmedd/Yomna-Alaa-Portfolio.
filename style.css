@@ -1,0 +1,225 @@
+/* ----------------------------- */
+/*        NEON THEME COLORS      */
+/* ----------------------------- */
+:root {
+  --bg: #0a0a13;
+  --card-bg: #10101d;
+  --violet: #8a4cff;
+  --blue: #4cd3ff;
+  --text: #e6e6ff;
+  --glow-violet: 0 0 10px #8a4cff, 0 0 20px #8a4cff, 0 0 30px #8a4cff;
+  --glow-blue: 0 0 10px #4cd3ff, 0 0 20px #4cd3ff, 0 0 30px #4cd3ff;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+/* ----------------------------- */
+/*            NAVBAR             */
+/* ----------------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.logo span {
+  color: var(--violet);
+  text-shadow: var(--glow-violet);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+  color: var(--violet);
+  text-shadow: var(--glow-violet);
+}
+
+/* ----------------------------- */
+/*            HERO               */
+/* ----------------------------- */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, #131328, #0f0f1e);
+}
+
+.neon-title {
+  font-size: 48px;
+  text-shadow: var(--glow-violet);
+  animation: neon-flicker 3s infinite alternate;
+}
+
+@keyframes neon-flicker {
+  0% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.85;
+  }
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  background: var(--violet);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.glow-btn {
+  box-shadow: var(--glow-violet);
+}
+
+.glow-btn:hover {
+  background: var(--blue);
+  box-shadow: var(--glow-blue);
+  transform: scale(1.07);
+}
+
+/* ----------------------------- */
+/*        SECTIONS GENERAL       */
+/* ----------------------------- */
+section {
+  padding: 70px 40px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.neon-text {
+  text-shadow: var(--glow-violet);
+}
+
+/* ----------------------------- */
+/*       PROJECT CARDS           */
+/* ----------------------------- */
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.project-card {
+  padding: 25px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  transition: 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.neon-card {
+  box-shadow: 0 0 15px rgba(140, 76, 255, 0.2);
+}
+
+.project-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: var(--glow-blue);
+  border-color: var(--blue);
+}
+
+.project-card h3 {
+  color: var(--blue);
+  text-shadow: var(--glow-blue);
+}
+
+/* ----------------------------- */
+/*     CONTACT FORM STYLES      */
+/* ----------------------------- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 15px;
+  border-radius: 8px;
+  border: none;
+  background: #15152a;
+  color: white;
+  outline: none;
+  transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  box-shadow: var(--glow-blue);
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ----------------------------- */
+/*         ANIMATIONS           */
+/* ----------------------------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s forwards;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
